@@ -2,9 +2,739 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>Ma page perso</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Site académique personnel" />
+  <title>Votre Nom</title>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #6c757d;
+      --border: #e5e5e5;
+      --nav-bg: rgba(255,255,255,.96);
+      --accent: #b509ac;
+      --accent-hover: #85077f;
+      --card: #ffffff;
+      --shadow: 0 1px 5px rgba(0,0,0,.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #1c1c1d;
+      --text: #e8e8e8;
+      --muted: #a7a7a7;
+      --border: #3a3a3a;
+      --nav-bg: rgba(28,28,29,.96);
+      --accent: #4ea8ff;
+      --accent-hover: #83c4ff;
+      --card: #242426;
+      --shadow: 0 1px 5px rgba(0,0,0,.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      transition: background .2s ease, color .2s ease;
+      padding-top: 70px;
+      padding-bottom: 80px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      height: 64px;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: 930px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-size: 1.15rem;
+      white-space: nowrap;
+      text-decoration: none !important;
+    }
+
+    .brand strong {
+      font-weight: 700;
+    }
+
+    .brand span {
+      font-weight: 400;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      border: 0;
+      background: none;
+      color: var(--text);
+      padding: 20px 0 17px;
+      font: inherit;
+      font-size: .96rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .theme-btn,
+    .menu-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+    }
+
+    .theme-btn:hover,
+    .menu-btn:hover {
+      background: rgba(127,127,127,.12);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 1.35rem;
+    }
+
+    /* ---------------- LAYOUT ---------------- */
+
+    .container {
+      max-width: 930px;
+      margin: 0 auto;
+      padding: 36px 18px;
+    }
+
+    .page {
+      display: none;
+      animation: fade .18s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 28px;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin: 34px 0 18px;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      margin: 26px 0 10px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 18px;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 30px 0;
+    }
+
+    /* ---------------- HOME ---------------- */
+
+    .profile-photo {
+      float: right;
+      width: 240px;
+      max-width: 38%;
+      margin: 2px 0 24px 36px;
+    }
+
+    .profile-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1.15;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #e7e7e7;
+    }
+
+    .contact {
+      margin-top: 25px;
+      color: var(--text);
+    }
+
+    .contact p {
+      margin: 5px 0;
+    }
+
+    /* ---------------- PUBLICATIONS ---------------- */
+
+    .year {
+      margin-top: 38px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .publication {
+      display: grid;
+      grid-template-columns: 35px 1fr;
+      gap: 10px;
+      margin: 24px 0 31px;
+    }
+
+    .pub-number {
+      color: var(--muted);
+      font-size: .95rem;
+      padding-top: 1px;
+    }
+
+    .pub-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .pub-meta {
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-size: .95rem;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      color: var(--accent);
+      font-size: .78rem;
+      line-height: 1.6;
+    }
+
+    .badge:hover {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ---------------- TEACHING / TALKS ---------------- */
+
+    .teaching-block,
+    .talk {
+      margin-bottom: 30px;
+    }
+
+    .course {
+      margin: 17px 0 22px 20px;
+    }
+
+    .course-title {
+      font-weight: 600;
+    }
+
+    .course-meta {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .talk {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+    }
+
+    .talk:last-child {
+      border-bottom: 0;
+    }
+
+    .talk-title {
+      font-size: 1.14rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .talk ul {
+      margin: 7px 0 0 20px;
+      padding: 0;
+    }
+
+    /* ---------------- FOOTER ---------------- */
+
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      min-height: 55px;
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .82rem;
+      z-index: 900;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 930px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+
+    @media (max-width: 720px) {
+      body {
+        padding-top: 62px;
+      }
+
+      .navbar {
+        height: 58px;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-right {
+        gap: 5px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 5px 18px 14px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-link {
+        text-align: left;
+        padding: 12px 0;
+        border-bottom: 0;
+      }
+
+      .nav-link.active {
+        color: var(--accent);
+      }
+
+      .container {
+        padding-top: 28px;
+      }
+
+      .profile-photo {
+        float: none;
+        width: 220px;
+        max-width: 100%;
+        margin: 0 auto 25px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Bonjour, bienvenue sur ma page perso !</h1>
+
+  <!-- ======================= NAVIGATION ======================= -->
+  <header class="navbar">
+    <div class="nav-inner">
+
+      <a href="#home" class="brand" data-page-link="home">
+        <strong>VOTRE NOM</strong> <span>Prénom</span>
+      </a>
+
+      <div class="nav-right">
+
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false">
+          ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <button class="nav-link" data-page="publications">Publications</button>
+          <button class="nav-link" data-page="teaching">Teaching</button>
+          <button class="nav-link" data-page="talks">Talks</button>
+        </nav>
+
+        <button class="theme-btn" id="themeBtn"
+                aria-label="Changer le thème"
+                title="Mode clair / sombre">
+          ☾
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- ======================= HOME ======================= -->
+    <section class="page active" id="home">
+
+      <h1>VOTRE NOM Prénom</h1>
+
+      <div class="profile-photo">
+        <!-- Remplacez profile.jpg par votre photo -->
+        <img src="profile.jpg"
+             alt="Photo de profil"
+             onerror="this.style.display='none'; this.parentElement.style.background='#eee'; this.parentElement.style.minHeight='250px';">
+      </div>
+
+      <p>
+        Je suis chercheur / chercheuse en <strong>votre domaine</strong>
+        à <a href="#">votre université ou laboratoire</a>.
+      </p>
+
+      <p>
+        Présentez ici votre poste actuel, votre parcours académique et vos
+        principaux thèmes de recherche.
+      </p>
+
+      <p>
+        Mes recherches portent notamment sur vos sujets de recherche.
+        Vous pouvez ajouter ici une description plus détaillée de vos travaux,
+        collaborations et centres d'intérêt scientifiques.
+      </p>
+
+      <p>
+        Consultez <a href="cv.pdf" target="_blank">mon CV</a>
+        pour plus de détails.
+      </p>
+
+      <div class="contact">
+        <p><strong>Address:</strong> Votre adresse professionnelle</p>
+        <p><strong>Email:</strong> votre.email@universite.fr</p>
+      </div>
+
+      <div style="clear: both"></div>
+    </section>
+
+
+    <!-- ======================= PUBLICATIONS ======================= -->
+    <section class="page" id="publications">
+
+      <h1>Publications</h1>
+
+      <h2 class="year">2026</h2>
+
+      <article class="publication">
+        <div class="pub-number">1.</div>
+        <div>
+          <div class="pub-title">
+            Titre de votre publication scientifique
+          </div>
+          <div class="pub-meta">
+            Votre Nom, Co-auteur — Journal / arXiv, 2026
+          </div>
+          <div class="badges">
+            <a class="badge" href="#" target="_blank">HTML</a>
+            <a class="badge" href="#" target="_blank">PDF</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="publication">
+        <div class="pub-number">2.</div>
+        <div>
+          <div class="pub-title">
+            Deuxième publication ou prépublication
+          </div>
+          <div class="pub-meta">
+            Votre Nom — Nom du journal, 2026
+          </div>
+          <div class="badges">
+            <a class="badge" href="#" target="_blank">arXiv</a>
+            <a class="badge" href="#" target="_blank">PDF</a>
+          </div>
+        </div>
+      </article>
+
+
+      <h2 class="year">2025</h2>
+
+      <article class="publication">
+        <div class="pub-number">1.</div>
+        <div>
+          <div class="pub-title">
+            Exemple de publication précédente
+          </div>
+          <div class="pub-meta">
+            Votre Nom, Co-auteur — Journal, 2025
+          </div>
+          <div class="badges">
+            <a class="badge" href="#" target="_blank">HTML</a>
+            <a class="badge" href="#" target="_blank">PDF</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+
+    <!-- ======================= TEACHING ======================= -->
+    <section class="page" id="teaching">
+
+      <h1>Teaching</h1>
+      <hr>
+
+      <div class="teaching-block">
+        <h3>2025 - 2026: EXERCISE SESSIONS</h3>
+
+        <h3>Semester 1</h3>
+
+        <div class="course">
+          <div class="course-title">
+            Analyse 3 : Séries numériques et intégrales généralisées
+          </div>
+          <div class="course-meta">
+            Votre université<br>
+            2nd year undergraduate
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-title">
+            Algèbre 1 : Introduction aux structures mathématiques
+          </div>
+          <div class="course-meta">
+            Votre université<br>
+            1st year undergraduate
+          </div>
+        </div>
+      </div>
+
+      <div class="teaching-block">
+        <h3>2024 - 2025: EXERCISE SESSIONS</h3>
+
+        <h3>Semester 2</h3>
+
+        <div class="course">
+          <div class="course-title">
+            Nom du cours
+          </div>
+          <div class="course-meta">
+            Université — Niveau / formation
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ======================= TALKS ======================= -->
+    <section class="page" id="talks">
+
+      <h1>Talks</h1>
+
+      <article class="talk">
+        <div class="talk-title">
+          Nom de la conférence ou du séminaire
+        </div>
+        <ul>
+          <li><strong>Location:</strong> Paris, France</li>
+          <li><strong>Date:</strong> March 2–4, 2026</li>
+        </ul>
+      </article>
+
+      <article class="talk">
+        <div class="talk-title">
+          Séminaire de mathématiques
+        </div>
+        <ul>
+          <li><strong>Location:</strong> Toulouse, France</li>
+          <li><strong>Date:</strong> January 27, 2026</li>
+        </ul>
+      </article>
+
+      <article class="talk">
+        <div class="talk-title">
+          International Conference — Poster presentation
+        </div>
+        <ul>
+          <li><strong>Location:</strong> Votre lieu</li>
+          <li><strong>Date:</strong> October 2025</li>
+        </ul>
+      </article>
+
+    </section>
+
+  </main>
+
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Votre Nom</span>
+      <span>Academic personal website</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const navButtons = document.querySelectorAll("[data-page]");
+    const homeLinks = document.querySelectorAll('[data-page-link="home"]');
+
+    const navLinks = document.getElementById("navLinks");
+    const menuBtn = document.getElementById("menuBtn");
+    const themeBtn = document.getElementById("themeBtn");
+
+    function showPage(pageId, updateHash = true) {
+      const target = document.getElementById(pageId);
+      if (!target) pageId = "home";
+
+      pages.forEach(page => {
+        page.classList.toggle("active", page.id === pageId);
+      });
+
+      navButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (updateHash) {
+        history.replaceState(null, "", "#" + pageId);
+      }
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        showPage(btn.dataset.page);
+      });
+    });
+
+    homeLinks.forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        showPage("home");
+      });
+    });
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    /* -------- Dark mode -------- */
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeBtn.textContent = theme === "dark" ? "☀" : "☾";
+      localStorage.setItem("theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme;
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    /* -------- Initial page -------- */
+
+    const initialPage = location.hash.replace("#", "") || "home";
+    showPage(initialPage, false);
+
+    window.addEventListener("hashchange", () => {
+      showPage(location.hash.replace("#", "") || "home", false);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
